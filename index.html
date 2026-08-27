@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AQBAS DONER</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#fff;color:#111;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+position:sticky;top:0;z-index:100;
+background:rgba(255,255,255,.94);
+backdrop-filter:blur(16px);
+border-bottom:1px solid #eee;
+}
+.header{
+max-width:1300px;height:76px;margin:auto;padding:0 22px;
+display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:-1px}
+.nav{display:flex;gap:28px;font-size:13px;font-weight:700}
+.nav a:hover{opacity:.5}
+.header-right{display:flex;gap:9px;align-items:center}
+.instagram{
+background:#111;color:#fff;border-radius:999px;
+padding:13px 18px;font-size:12px;font-weight:800
+}
+.cart-button{
+width:45px;height:45px;border:0;border-radius:50%;
+background:#eee;position:relative
+}
+.cart-count{
+position:absolute;top:-3px;right:-2px;
+min-width:19px;height:19px;border-radius:50%;
+background:#111;color:#fff;font-size:10px;
+display:flex;align-items:center;justify-content:center
+}
+
+.hero{
+max-width:1300px;min-height:650px;margin:auto;padding:80px 22px;
+display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center
+}
+.badge{
+display:inline-block;padding:10px 15px;border-radius:999px;
+background:#f1f1f1;font-size:10px;font-weight:800;margin-bottom:25px
+}
+.hero h1{
+font-size:clamp(55px,7vw,100px);line-height:.86;
+letter-spacing:-6px;font-weight:900
+}
+.hero h1 span{color:#777;display:block}
+.hero p{
+max-width:500px;margin-top:28px;color:#777;
+line-height:1.7;font-size:14px
+}
+.hero-buttons{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{
+padding:16px 23px;border-radius:999px;
+font-size:12px;font-weight:800;border:0
+}
+.primary{background:#111;color:#fff}
+.secondary{background:#eee;color:#111}
+
+.hero-visual{
+height:500px;border-radius:40px;background:#111;color:#fff;
+display:flex;align-items:center;justify-content:center;
+position:relative;overflow:hidden
+}
+.hero-visual:before,.hero-visual:after{
+content:"";position:absolute;border:1px solid rgba(255,255,255,.15);
+border-radius:50%
+}
+.hero-visual:before{width:500px;height:500px}
+.hero-visual:after{width:330px;height:330px}
+.hero-word{
+position:relative;z-index:2;font-size:60px;
+font-weight:900;letter-spacing:-5px
+}
+
+.menu{background:#f5f5f5;padding:90px 22px}
+.container{max-width:1300px;margin:auto}
+.section-top{
+display:flex;justify-content:space-between;gap:30px;
+align-items:end;margin-bottom:35px
+}
+.section-title{
+font-size:70px;line-height:.9;
+letter-spacing:-5px;font-weight:900
+}
+.section-top p{
+max-width:400px;color:#777;font-size:13px;line-height:1.6
+}
+.categories{
+display:flex;gap:8px;overflow-x:auto;padding-bottom:16px
+}
+.category{
+flex-shrink:0;border:1px solid #ddd;background:#fff;
+padding:13px 19px;border-radius:999px;
+font-size:12px;font-weight:800
+}
+.category.active{background:#111;color:#fff;border-color:#111}
+
+.products{
+display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.product{
+background:#fff;border:1px solid #e1e1e1;border-radius:28px;
+padding:25px;min-height:280px;
+display:flex;flex-direction:column;justify-content:space-between;
+transition:.3s
+}
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 50px rgba(0,0,0,.07)
+}
+.number{color:#aaa;font-size:10px;font-weight:800}
+.product h3{
+margin-top:12px;font-size:21px;line-height:1.05;font-weight:900
+}
+.description{
+margin-top:12px;color:#777;font-size:12px;line-height:1.5
+}
+.kbju{color:#aaa;font-size:9px;margin-top:12px}
+.product-bottom{
+display:flex;justify-content:space-between;
+align-items:center;margin-top:25px
+}
+.price{font-size:17px;font-weight:900}
+.add{
+width:46px;height:46px;border:0;border-radius:50%;
+background:#111;color:#fff;font-size:25px
+}
+
+.info{
+max-width:1300px;margin:auto;padding:100px 22px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.info-card{
+border:1px solid #ddd;border-radius:28px;
+padding:30px;min-height:220px
+}
+.info-icon{font-size:25px;margin-bottom:55px}
+.info-card h3{font-size:20px;font-weight:900}
+.info-card p{
+margin-top:10px;color:#777;font-size:12px;line-height:1.6
+}
+
+.history{padding:0 22px 100px}
+.history-box{
+max-width:1300px;margin:auto;background:#111;color:#fff;
+border-radius:38px;padding:60px;
+display:grid;grid-template-columns:1fr 1fr;gap:50px;
+align-items:center
+}
+.history h2{
+font-size:65px;line-height:.9;
+letter-spacing:-4px
+}
+.history p{
+color:#aaa;font-size:14px;line-height:1.8
+}
+
+.social{padding:0 22px 90px}
+.social-box{
+max-width:1300px;margin:auto;border-top:1px solid #ddd;
+padding:70px 20px;text-align:center
+}
+.social-label{
+color:#888;font-size:10px;font-weight:800;letter-spacing:2px
+}
+.social h2{
+margin-top:12px;font-size:60px;
+letter-spacing:-4px;font-weight:900
+}
+.social p{
+color:#777;font-size:13px;margin:15px auto 25px
+}
+.social-links{
+display:flex;justify-content:center;gap:9px;flex-wrap:wrap
+}
+.social-links a{
+border:1px solid #ddd;padding:13px 20px;
+border-radius:999px;font-size:12px;font-weight:800
+}
+
+footer{
+border-top:1px solid #ddd;padding:30px 22px
+}
+.footer{
+max-width:1300px;margin:auto;display:flex;
+justify-content:space-between;color:#888;font-size:11px
+}
+
+.cart{
+position:fixed;z-index:2000;right:20px;bottom:20px;
+width:min(440px,calc(100% - 40px));
+background:#fff;border:1px solid #ddd;border-radius:30px;
+box-shadow:0 25px 80px rgba(0,0,0,.17);
+transform:translateY(130%);transition:.4s;overflow:hidden
+}
+.cart.open{transform:translateY(0)}
+.cart-header{
+padding:20px 23px;display:flex;justify-content:space-between;
+border-bottom:1px solid #eee;font-weight:900
+}
+.close{
+width:35px;height:35px;border:0;border-radius:50%;
+background:#eee;font-size:20px
+}
+.cart-items{max-height:300px;overflow:auto;padding:8px 23px}
+.cart-item{
+display:flex;justify-content:space-between;
+padding:14px 0;border-bottom:1px solid #eee;
+font-size:12px;font-weight:700
+}
+.remove{
+display:block;margin-top:6px;border:0;background:none;
+color:#999;font-size:10px
+}
+.empty{text-align:center;padding:35px 0;color:#999;font-size:12px}
+.cart-bottom{padding:20px 23px;background:#fafafa}
+.total{display:flex;justify-content:space-between;font-weight:900;margin-bottom:14px}
+.checkout{
+width:100%;border:0;border-radius:999px;padding:16px;
+background:#111;color:#fff;font-size:12px;font-weight:800
+}
+
+.modal{
+position:fixed;inset:0;z-index:4000;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(20px);
+display:flex;justify-content:center;align-items:center;
+padding:20px;opacity:0;pointer-events:none;transition:.3s
+}
+.modal.active{opacity:1;pointer-events:auto}
+.order-box{
+width:min(470px,100%);max-height:92vh;overflow:auto;
+background:#fff;border:1px solid #ddd;border-radius:30px;
+padding:30px;position:relative;
+box-shadow:0 25px 80px rgba(0,0,0,.12)
+}
+.order-box h2{font-size:32px;letter-spacing:-2px;font-weight:900}
+.order-box>p{
+color:#777;font-size:12px;line-height:1.6;margin:9px 0 20px
+}
+.form{display:flex;flex-direction:column;gap:10px}
+.form input,.form textarea{
+width:100%;border:1px solid #ddd;background:#f7f7f7;
+border-radius:16px;padding:15px;outline:none;font-size:12px
+}
+.form input:focus,.form textarea:focus{
+background:#fff;border-color:#111
+}
+.delivery{
+display:grid;grid-template-columns:1fr 1fr;
+gap:6px;background:#eee;padding:5px;border-radius:17px
+}
+.delivery button{
+border:0;background:transparent;border-radius:13px;
+padding:12px;font-size:11px;font-weight:800
+}
+.delivery button.active{background:#111;color:#fff}
+.send{
+width:100%;border:0;border-radius:999px;
+background:#111;color:#fff;padding:17px;
+font-size:12px;font-weight:900
+}
+.whatsapp-direct{
+display:none;width:100%;text-align:center;
+border-radius:999px;background:#eee;padding:15px;
+margin-top:8px;font-size:12px;font-weight:800
+}
+.whatsapp-direct.show{display:block}
+
+.toast{
+position:fixed;z-index:5000;bottom:25px;left:50%;
+transform:translate(-50%,20px);background:#111;color:#fff;
+border-radius:999px;padding:13px 19px;font-size:11px;
+font-weight:700;opacity:0;pointer-events:none;transition:.3s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:850px){
+.nav{display:none}
+.hero{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+.info{grid-template-columns:1fr}
+.history-box{grid-template-columns:1fr}
+}
+
+@media(max-width:550px){
+.instagram{display:none}
+.hero{padding:50px 16px 60px}
+.hero h1{font-size:55px;letter-spacing:-4px}
+.hero-visual{height:330px;border-radius:28px}
+.menu{padding:65px 16px}
+.section-top{display:block}
+.section-title{font-size:55px;margin-bottom:18px}
+.products{grid-template-columns:1fr}
+.info{padding:65px 16px}
+.history{padding:0 16px 65px}
+.history-box{padding:32px;border-radius:28px}
+.history h2{font-size:45px}
+.social{padding:0 16px 60px}
+.social h2{font-size:45px}
+.footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+
+<a href="#" class="logo">AQBAS DONER</a>
+
+<nav class="nav">
+<a href="#menu">Меню</a>
+<a href="#about">О нас</a>
+<a href="#history">История</a>
+<a href="#social">Контакты</a>
+</nav>
+
+<div class="header-right">
+
+<a class="instagram"
+href="https://www.instagram.com/aqbasdoner"
+target="_blank">Instagram</a>
+
+<button class="cart-button" onclick="toggleCart()">
+🛒
+<span class="cart-count" id="cartCount">0</span>
+</button>
+
+</div>
+</div>
+</header>
+
+
+<section class="hero">
+
+<div>
+
+<div class="badge">AQBAS DONER · ASTANA</div>
+
+<h1>
+ВКУС,
+<span>КОТОРЫЙ</span>
+ЗАПОМИНАЕТСЯ.
+</h1>
+
+<p>
+Донеры, бургеры, закуски и напитки с характером.
+Выбирай любимое и собирай свой заказ.
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary" onclick="goMenu()">
+Смотреть меню →
+</button>
+
+<a class="secondary"
+href="https://www.instagram.com/aqbasdoner"
+target="_blank">
+Instagram
+</a>
+
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="hero-word">AQBAS</div>
+</div>
+
+</section>
+
+
+<section class="menu" id="menu">
+
+<div class="container">
+
+<div class="section-top">
+
+<h2 class="section-title">МЕНЮ</h2>
+
+<p>
+Переключай категории и добавляй разные позиции
+в один заказ — донеры, бургеры, закуски и напитки.
+</p>
+
+</div>
+
+<div class="categories">
+
+<button class="category active" data-category="all">
+Всё меню
+</button>
+
+<button class="category" data-category="doner">
+Донеры
+</button>
+
+<button class="category" data-category="burger">
+Бургеры
+</button>
+
+<button class="category" data-category="snack">
+Закуски
+</button>
+
+<button class="category" data-category="drink">
+Напитки
+</button>
+
+<button class="category" data-category="topping">
+Топпинги
+</button>
+
+</div>
+
+<div class="products" id="products"></div>
+
+</div>
+</section>
+
+
+<section class="info" id="about">
+
+<div class="info-card">
+<div class="info-icon">◷</div>
+<h3>Каждый день</h3>
+<p>Пн — Вс · 11:00–00:00</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">+</div>
+<h3>Собери свой заказ</h3>
+<p>
+Добавляй несколько разных позиций
+и оформляй всё одной заявкой.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">↗</div>
+<h3>Туғис</h3>
+<p>
+Свой способ собрать любимое меню.
+</p>
+</div>
+
+</section>
+
+
+<section class="history" id="history">
+
+<div class="history-box">
+
+<h2>
+НЕ ПРОСТО ЕДА.<br>
+ЭТО AQBAS.
+</h2>
+
+<p>
+Aqbas — место, где встречаются мясо, огонь
+и современный взгляд на любимую еду.
+Мы собираем меню вокруг того, что хочется
+попробовать снова: от донеров и бургеров
+до закусок и напитков.
+<br><br>
+Без лишнего. Только вкус, характер и Aqbas.
+</p>
+
+</div>
+</section>
+
+
+<section class="social" id="social">
+
+<div class="social-box">
+
+<div class="social-label">СВЯЗЬ С AQBAS</div>
+
+<h2>AQBAS В СЕТИ</h2>
+
+<p>
+Заглядывай, следи за новостями
+и не пропускай самое вкусное.
+</p>
+
+<div class="social-links">
+
+<a href="https://www.instagram.com/aqbasdoner"
+target="_blank">
+Instagram ↗
+</a>
+
+<a href="https://wa.me/77051283030"
+target="_blank">
+WhatsApp ↗
+</a>
+
+<a href="#"
+onclick="showToast('Туғис скоро будет доступен')">
+Туғис ↗
+</a>
+
+</div>
+</div>
+</section>
+
+
+<footer>
+<div class="footer">
+<span>© 2026 AQBAS DONER</span>
+<span>11:00 — 00:00 · Пн — Вс</span>
+</div>
+</footer>
+
+
+<div class="cart" id="cart">
+
+<div class="cart-header">
+<span>Ваш заказ</span>
+<button class="close" onclick="toggleCart()">×</button>
+</div>
+
+<div class="cart-items" id="cartItems"></div>
+
+<div class="cart-bottom">
+
+<div class="total">
+<span>Итого</span>
+<span id="total">0 ₸</span>
+</div>
+
+<button class="checkout" onclick="openOrder()">
+Оформить заказ →
+</button>
+
+</div>
+</div>
+
+
+<div class="modal" id="orderModal">
+
+<div class="order-box">
+
+<button
+class="close"
+style="position:absolute;right:17px;top:17px"
+onclick="closeOrder()">×</button>
+
+<h2>Оформление</h2>
+
+<p>
+Оставь данные, и заказ откроется
+прямо в WhatsApp.
+</p>
+
+<form class="form" id="orderForm">
+
+<input id="name"
+type="text"
+placeholder="Ваше имя"
+required>
+
+<input id="phone"
+type="tel"
+placeholder="Номер телефона"
+required>
+
+<div class="delivery">
+
+<button type="button"
+class="active"
+data-delivery="pickup">
+Самовывоз
+</button>
+
+<button type="button"
+data-delivery="delivery">
+Доставка
+</button>
+
+</div>
+
+<input id="address"
+type="text"
+placeholder="Адрес доставки"
+style="display:none">
+
+<textarea id="comment"
+rows="3"
+placeholder="Комментарий к заказу"></textarea>
+
+<button type="submit" class="send">
+🔥 AQBAS, ЗАКАЗ НА ПОДХОДЕ →
+</button>
+
+<a id="directWhatsapp"
+class="whatsapp-direct"
+target="_blank"
+rel="noopener">
+Открыть WhatsApp вручную ↗
+</a>
+
+</form>
+</div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const products=[
+
+{id:1,category:"doner",name:"Куриный стандарт",price:2490,kbju:"720 / 30 / 32 / 75",desc:"Нежный куриный донер Aqbas."},
+{id:2,category:"doner",name:"Куриный двойной",price:2990,kbju:"950 / 42 / 42 / 95",desc:"Больше курицы — больше вкуса."},
+{id:3,category:"doner",name:"Сырный стандарт",price:3190,kbju:"950 / 40 / 65 / 70",desc:"Курица с насыщенным сырным вкусом."},
+{id:4,category:"doner",name:"Сырный двойной",price:3990,kbju:"1200 / 55 / 80 / 85",desc:"Двойная порция с сыром."},
+{id:5,category:"doner",name:"Говядина стандарт",price:3390,kbju:"780 / 32 / 38 / 75",desc:"Классический донер из говядины."},
+{id:6,category:"doner",name:"Говядина двойной",price:4290,kbju:"1020 / 45 / 50 / 95",desc:"Двойная порция говядины."},
+{id:7,category:"doner",name:"Кебаб / Курица стандарт",price:3290,kbju:"750 / 30 / 34 / 75",desc:"Кебаб и курица в одной комбинации."},
+{id:8,category:"doner",name:"Кебаб / Курица двойной",price:3990,kbju:"980 / 42 / 45 / 95",desc:"Двойная мясная комбинация."},
+{id:9,category:"doner",name:"Донер из мраморных слайсов",price:3590,kbju:"730 / 35 / 32 / 75",desc:"Мраморные слайсы — характер Aqbas."},
+{id:10,category:"doner",name:"Слайс / Курица двойной",price:4190,kbju:"960 / 45 / 43 / 95",desc:"Мраморные слайсы и курица."},
+{id:11,category:"doner",name:"Говядина стандарт",price:3890,kbju:"760 / 32 / 35 / 65",desc:"Насыщенный мясной донер."},
+{id:12,category:"doner",name:"Говядина двойной",price:4690,kbju:"1000 / 45 / 48 / 95",desc:"Максимум мяса."},
+
+{id:20,category:"burger",name:"Бургер Aqbas фирменный",price:4990,kbju:"1150 / 48 / 65 / 85",desc:"Фирменный бургер Aqbas."},
+{id:21,category:"burger",name:"С вишней",price:4890,kbju:"1050 / 45 / 60 / 80",desc:"Классика с вишнёвым акцентом."},
+{id:22,category:"burger",name:"Бургер с трюфелем",price:5390,kbju:"1350 / 45 / 80 / 85",desc:"Насыщенный трюфельный акцент."},
+{id:23,category:"burger",name:"Rock that chicken",price:2390,kbju:"1100 / 40 / 65 / 90",desc:"Куриный бургер с характером."},
+{id:24,category:"burger",name:"Rock that meat",price:2690,kbju:"800 / 28 / 50 / 60",desc:"Мясной бургер."},
+
+{id:30,category:"snack",name:"Жареный халапеньо",price:1200,kbju:"",desc:"Хрустящая острая закуска."},
+{id:31,category:"snack",name:"Картошка фри",price:1200,kbju:"",desc:"Хрустящая картошка фри."},
+{id:32,category:"snack",name:"Батат фри",price:1800,kbju:"",desc:"Сладкий картофель фри."},
+
+{id:40,category:"drink",name:"Coca-Cola",price:1000,kbju:"",desc:"Освежающий напиток."},
+{id:41,category:"drink",name:"Fanta",price:1000,kbju:"",desc:"Освежающий напиток."},
+{id:42,category:"drink",name:"Sprite",price:1000,kbju:"",desc:"Освежающий напиток."},
+{id:43,category:"drink",name:"Fuse Tea",price:1000,kbju:"",desc:"Холодный чай."},
+{id:44,category:"drink",name:"Айран",price:600,kbju:"",desc:"Освежающий напиток."},
+
+{id:50,category:"topping",name:"Сырок",price:800,kbju:"",desc:"Добавка к любому донеру."},
+{id:51,category:"topping",name:"Картошечка",price:500,kbju:"",desc:"Добавка к любому донеру."},
+{id:52,category:"topping",name:"Халапеньки",price:400,kbju:"",desc:"Острая добавка к донеру."}
+
+];
+
+let cart=[];
+let deliveryType="pickup";
+let currentWhatsappURL="";
+
+function formatPrice(n){
+return n.toLocaleString("ru-RU").replace(/\s/g," ")+" ₸";
+}
+
+function renderProducts(category="all"){
+
+const container=document.getElementById("products");
+
+const list=category==="all"
+?products
+:products.filter(item=>item.category===category);
+
+container.innerHTML="";
+
+list.forEach((product,index)=>{
+
+const card=document.createElement("div");
+
+card.className="product";
+
+card.innerHTML=`
+
+<div>
+<div class="number">
+${String(index+1).padStart(2,"0")}
+</div>
+
+<h3>${product.name}</h3>
+
+<div class="description">
+${product.desc}
+</div>
+
+${product.kbju
+?`<div class="kbju">КБЖУ · ${product.kbju}</div>`
+:""}
+
+</div>
+
+<div class="product-bottom">
+
+<div class="price">
+${formatPrice(product.price)}
+</div>
+
+<button class="add"
+onclick="addToCart(${product.id})">
++
+</button>
+
+</div>
+`;
+
+container.appendChild(card);
+
+});
+
+}
+
+document.querySelectorAll(".category").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll(".category")
+.forEach(item=>item.classList.remove("active"));
+
+button.classList.add("active");
+
+renderProducts(button.dataset.category);
+
+});
+
+});
+
+
+function addToCart(id){
+
+const product=products.find(item=>item.id===id);
+
+cart.push(product);
+
+updateCart();
+
+showToast(product.name+" добавлен");
+
+}
+
+
+function removeFromCart(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+
+function updateCart(){
+
+document.getElementById("cartCount").textContent=cart.length;
+
+const container=document.getElementById("cartItems");
+
+if(cart.length===0){
+
+container.innerHTML=
+`<div class="empty">Корзина пока пустая</div>`;
+
+document.getElementById("total").textContent="0 ₸";
+
+return;
+
+}
+
+container.innerHTML="";
+
+let total=0;
+
+cart.forEach((item,index)=>{
+
+total+=item.price;
+
+const row=document.createElement("div");
+
+row.className="cart-item";
+
+row.innerHTML=`
+
+<div>
+
+${item.name}
+
+<button class="remove"
+onclick="removeFromCart(${index})">
+Удалить
+</button>
+
+</div>
+
+<span>${formatPrice(item.price)}</span>
+
+`;
+
+container.appendChild(row);
+
+});
+
+document.getElementById("total").textContent=formatPrice(total);
+
+}
+
+
+function toggleCart(){
+
+document.getElementById("cart").classList.toggle("open");
+
+}
+
+
+function openOrder(){
+
+if(cart.length===0){
+
+showToast("Сначала добавь что-нибудь в заказ");
+
+return;
+
+}
+
+document.getElementById("cart").classList.remove("open");
+
+document.getElementById("orderModal").classList.add("active");
+
+}
+
+
+function closeOrder(){
+
+document.getElementById("orderModal").classList.remove("active");
+
+}
+
+
+document.querySelectorAll("[data-delivery]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+document.querySelectorAll("[data-delivery]")
+.forEach(item=>item.classList.remove("active"));
+
+button.classList.add("active");
+
+deliveryType=button.dataset.delivery;
+
+const address=document.getElementById("address");
+
+if(deliveryType==="delivery"){
+
+address.style.display="block";
+address.required=true;
+
+}else{
+
+address.style.display="none";
+address.required=false;
+address.value="";
+
+}
+
+});
+
+});
+
+
+/* WHATSAPP */
+
+document.getElementById("orderForm")
+.addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const address=document.getElementById("address").value.trim();
+const comment=document.getElementById("comment").value.trim();
+
+if(!name||!phone){
+
+showToast("Заполни имя и номер телефона");
+
+return;
+
+}
+
+if(deliveryType==="delivery"&&!address){
+
+showToast("Укажи адрес доставки");
+
+return;
+
+}
+
+const grouped={};
+
+cart.forEach(item=>{
+
+if(!grouped[item.id]){
+
+grouped[item.id]={...item,quantity:1};
+
+}else{
+
+grouped[item.id].quantity++;
+
+}
+
+});
+
+let total=0;
+let orderLines="";
+
+Object.values(grouped).forEach(item=>{
+
+const itemTotal=item.price*item.quantity;
+
+total+=itemTotal;
+
+orderLines+=
+`• ${item.name} × ${item.quantity} — ${formatPrice(itemTotal)}\n`;
+
+});
+
+
+let message=
+`🔥 AQBAS, ЗАКАЗ НА ПОДХОДЕ!
+
+Привет! Хочу забрать немного вкусного 😎
+
+━━━━━━━━━━━━━━
+🍴 МОЙ ЗАКАЗ
+━━━━━━━━━━━━━━
+
+${orderLines}
+💰 Итого: ${formatPrice(total)}
+
+━━━━━━━━━━━━━━
+👤 ИНФОРМАЦИЯ
+━━━━━━━━━━━━━━
+
+Имя: ${name}
+📞 Телефон: ${phone}
+📍 ${deliveryType==="delivery"?"Доставка":"Самовывоз"}`;
+
+if(deliveryType==="delivery"){
+message+=`\n🏠 Адрес: ${address}`;
+}
+
+if(comment){
+message+=`\n💬 Комментарий: ${comment}`;
+}
+
+message+=`
+
+━━━━━━━━━━━━━━
+
+Спасибо! 🔥`;
+
+
+const whatsappNumber="77051283030";
+
+currentWhatsappURL=
+"https://wa.me/"
++whatsappNumber
++"?text="
++encodeURIComponent(message);
+
+
+document.getElementById("directWhatsapp").href=currentWhatsappURL;
+document.getElementById("directWhatsapp").classList.add("show");
+
+
+/*
+Открываем WhatsApp напрямую
+после нажатия пользователем.
+*/
+
+window.location.href=currentWhatsappURL;
+
+});
+
+
+document.getElementById("directWhatsapp")
+.addEventListener("click",()=>{
+
+cart=[];
+
+updateCart();
+
+});
+
+
+function goMenu(){
+
+document.getElementById("menu")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+
+function showToast(text){
+
+const toast=document.getElementById("toast");
+
+toast.textContent=text;
+
+toast.classList.add("show");
+
+clearTimeout(window.toastTimer);
+
+window.toastTimer=setTimeout(()=>{
+
+toast.classList.remove("show");
+
+},2000);
+
+}
+
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
